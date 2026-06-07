@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Огляд ІКС</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1 class="header__title">Огляд ІКС</h1>
+      <label class="upload-btn" for="file-input">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M10 2v10M6 6l4-4 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M3 14v2a1 1 0 001 1h12a1 1 0 001-1v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        Завантажити файл
+        <input type="file" id="file-input" accept=".xlsx,.xls" hidden />
+      </label>
+    </header>
+
+    <main class="main">
+      <!-- Empty state -->
+      <div class="empty-state" id="empty-state">
+        <div class="empty-state__icon">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+            <rect x="8" y="16" width="48" height="36" rx="4" stroke="#C5C8D0" stroke-width="2"/>
+            <path d="M8 24h48" stroke="#C5C8D0" stroke-width="2"/>
+            <path d="M20 34h24M20 42h16" stroke="#C5C8D0" stroke-width="2" stroke-linecap="round"/>
+            <path d="M44 8l8 8-8 8" stroke="#C5C8D0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p class="empty-state__title">Завантажте файл Excel</p>
+        <p class="empty-state__desc">Оберіть .xlsx файл з даними ІКС для відображення звіту</p>
+        <label class="upload-btn upload-btn--primary" for="file-input">
+          Вибрати файл
+        </label>
+      </div>
+
+      <!-- Cards grid -->
+      <div class="cards-grid" id="cards-grid" hidden></div>
+    </main>
+  </div>
+
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
